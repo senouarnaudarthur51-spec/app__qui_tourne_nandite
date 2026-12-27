@@ -14,15 +14,19 @@ class _PageChambreState extends State<PageChambre> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            //Bouton retour a laccueil
-            TextButton(
+            
+          Align(
+              alignment: Alignment.topLeft,
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
               onPressed: () {
-                Navigator.pushNamed(context, '/page-accueil');
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/page-accueil',
+                  (route) => false,
+                );
               },
-              child: const Text(
-                "Retour a l'accueil",
-                style: TextStyle(color: Colors.black, fontSize: 16),
-              ),
+            ),
             ),
             //Titre de la page
             Container(
@@ -52,7 +56,7 @@ class _PageChambreState extends State<PageChambre> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       image: const DecorationImage(
-                        image: AssetImage('assets/images/image_chambre_superieure.jpg'),
+                        image: AssetImage('assets/images/image_chambre_standard.png'),
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -86,7 +90,7 @@ class _PageChambreState extends State<PageChambre> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       image: const DecorationImage(
-                        image: AssetImage('assets/images/image_chambre_standard.jpg'),
+                        image: AssetImage('assets/images/image_chambre_superieure.jpg'),
                         fit: BoxFit.cover,
                         ),
                     ),
