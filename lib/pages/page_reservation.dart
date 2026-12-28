@@ -1,3 +1,4 @@
+import 'package:app_hotel_nandite/components/drawer_perso.dart';
 import 'package:app_hotel_nandite/models/reservation.dart';
 import 'package:app_hotel_nandite/services/api_service.dart';
 import 'package:app_hotel_nandite/utils/routeur.dart';
@@ -211,71 +212,85 @@ class _PageReservationState extends State<PageReservation> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+     return Scaffold(
+      drawer: const DrawerPerso(),
       appBar: AppBar(title: const Text('Réservation')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _titre('Durée du séjour'),
-              _date('Date de début', _dateDebut,
-                  () => _choisirDate(debut: true)),
-              _date('Date de fin', _dateFin,
-                  () => _choisirDate(debut: false)),
+      body: Container(
+        // Image de fond, comme sur la page contact
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: const AssetImage(
+                'assets/images/image_fond_hotel.jpeg'),
+            fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              Theme.of(context).colorScheme.surface.withOpacity(0.7),
+              BlendMode.srcATop,
+            ),
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _titre('Durée du séjour'),
+                _date('Date de début', _dateDebut,
+                    () => _choisirDate(debut: true)),
+                _date('Date de fin', _dateFin,
+                    () => _choisirDate(debut: false)),
 
-              _titre('Nombre de personnes'),
-              // Minimum 1 adulte : au moins une personne est donc garantie.
-              _compteur('Adultes', _adultes, 1,
-                  (v) => setState(() => _adultes = v)),
-              _compteur('Enfants', _enfants, 0,
-                  (v) => setState(() => _enfants = v)),
+                _titre('Nombre de personnes'),
+                _compteur('Adultes', _adultes, 1,
+                    (v) => setState(() => _adultes = v)),
+                _compteur('Enfants', _enfants, 0,
+                    (v) => setState(() => _enfants = v)),
 
-              _titre('Type de chambre'),
-              _listeChambres(),
+                _titre('Type de chambre'),
+                _listeChambres(),
 
-              _titre('Privilèges et services'),
-              for (final s in _listeServices)
-                CheckboxListTile(
-                  title: Text(s.nom),
-                  subtitle: Text(
-                      '${s.prix} FCFA${s.parNuit ? ' / nuit' : ''}'),
-                  value: _services.contains(s),
-                  onChanged: (coche) => setState(() {
-                    coche == true ? _services.add(s) : _services.remove(s);
-                  }),
+                _titre('Privilèges et services'),
+                for (final s in _listeServices)
+                  CheckboxListTile(
+                    title: Text(s.nom),
+                    subtitle: Text(
+                        '${s.prix} FCFA${s.parNuit ? ' / nuit' : ''}'),
+                    value: _services.contains(s),
+                    onChanged: (coche) => setState(() {
+                      coche == true ? _services.add(s) : _services.remove(s);
+                    }),
+                  ),
+
+                _titre('Vos informations'),
+                _champ(_prenom, 'Prénom', TextInputType.name,
+                    (v) => v.isEmpty ? 'Entrez votre prénom' : null),
+                _champ(_nom, 'Nom', TextInputType.name,
+                    (v) => v.isEmpty ? 'Entrez votre nom' : null),
+                _champ(
+                    _email,
+                    'Email',
+                    TextInputType.emailAddress,
+                    (v) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v)
+                        ? null
+                        : 'Email invalide'),
+                _champ(
+                    _telephone,
+                    'Téléphone',
+                    TextInputType.phone,
+                    (v) => RegExp(r'^\+?\d{9,15}$')
+                            .hasMatch(v.replaceAll(' ', ''))
+                        ? null
+                        : 'Numéro invalide (ex. 77 123 45 67)'),
+
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: _valider,
+                  child: const Text('Voir le récapitulatif'),
                 ),
-
-              _titre('Vos informations'),
-              _champ(_prenom, 'Prénom', TextInputType.name,
-                  (v) => v.isEmpty ? 'Entrez votre prénom' : null),
-              _champ(_nom, 'Nom', TextInputType.name,
-                  (v) => v.isEmpty ? 'Entrez votre nom' : null),
-              _champ(
-                  _email,
-                  'Email',
-                  TextInputType.emailAddress,
-                  (v) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v)
-                      ? null
-                      : 'Email invalide'),
-              _champ(
-                  _telephone,
-                  'Téléphone',
-                  TextInputType.phone,
-                  (v) => RegExp(r'^\+?\d{9,15}$')
-                          .hasMatch(v.replaceAll(' ', ''))
-                      ? null
-                      : 'Numéro invalide (ex. 77 123 45 67)'),
-
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: _valider,
-                child: const Text('Voir le récapitulatif'),
-              ),
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),

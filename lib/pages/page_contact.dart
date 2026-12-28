@@ -1,3 +1,4 @@
+import 'package:app_hotel_nandite/components/drawer_perso.dart';
 import 'package:flutter/material.dart';
 
 class PageContact extends StatefulWidget {
@@ -39,6 +40,7 @@ class _PageContactState extends State<PageContact> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const DrawerPerso(),
       appBar: AppBar(title: const Text('Contact'), centerTitle: true),
       body: Container(
         decoration: BoxDecoration(

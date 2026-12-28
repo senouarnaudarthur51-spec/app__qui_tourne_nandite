@@ -1,3 +1,4 @@
+import 'package:app_hotel_nandite/components/drawer_perso.dart';
 import 'package:flutter/material.dart';
 
 class PageChambre extends StatefulWidget {
@@ -11,23 +12,13 @@ class _PageChambreState extends State<PageChambre> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: const Text('Chambres'), centerTitle: true),
+      drawer: const DrawerPerso(),
       body: SingleChildScrollView(
         child: Column(
           children: [
             
-          Align(
-              alignment: Alignment.topLeft,
-            child: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/page-accueil',
-                  (route) => false,
-                );
-              },
-            ),
-            ),
+          
             //Titre de la page
             Container(
               width: double.infinity,

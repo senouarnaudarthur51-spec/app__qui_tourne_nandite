@@ -1,3 +1,4 @@
+import 'package:app_hotel_nandite/utils/theme_perso.dart';
 import 'package:flutter/material.dart';
 import 'package:app_hotel_nandite/utils/routeur.dart';
 
@@ -18,6 +19,9 @@ class MonAppliHotel extends StatelessWidget {
 
        initialRoute: Routeur.routeAccueil,
        routes: Routeur.routes,
+       theme: ThemePerso.modeClair,
+       //darkTheme: ThemePerso.modesombre,
+       //themeMode: ThemeMode.system,
     );
   }
 }

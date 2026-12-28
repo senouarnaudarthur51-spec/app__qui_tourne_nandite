@@ -1,5 +1,6 @@
 import 'package:app_hotel_nandite/utils/routeur.dart';
 import 'package:flutter/material.dart';
+import 'package:app_hotel_nandite/components/drawer_perso.dart';
 
 class PageAccueil extends StatefulWidget {
   const PageAccueil({super.key});
@@ -13,22 +14,22 @@ class _PageAccueilState extends State<PageAccueil> {
   Widget build(BuildContext context) {
     return Scaffold(
       //pas d appbar pour la page d accueil
+      drawer: const DrawerPerso(),
       body: SingleChildScrollView(
         child: Column(
           children: [
             //Image avec menu
             Container(
               width: double.infinity,
-              height: 730,
+              height: 3000,
 
               child: Stack(
                 children: [
                   //Image en arrière plan
-                  Positioned.fill(
-                    child: Image.asset(
-                      'assets/images/image_fond_hotel.jpeg',
-                      fit: BoxFit.cover,
-                    ),
+                Image.asset(
+                    'assets/images/fond_accueil.png',
+                     width: double.infinity,
+                     fit: BoxFit.fitWidth, // toute la largeur, sans couper
                   ),
 
                   //Menu sur l image
@@ -46,16 +47,12 @@ class _PageAccueilState extends State<PageAccueil> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
 
                           children: [
-                            TextButton(
-                              onPressed: () {},
-                              child: const Text(
-                                'Accueil',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
+                            Builder(
+                             builder: (context) => IconButton(
+                             icon: const Icon(Icons.menu, color: Colors.white),
+                             onPressed: () => Scaffold.of(context).openDrawer(),
+                             ),
+),
                             TextButton(
                               onPressed: () {
                                 Navigator.pushNamed(context, '/page-chambre');
@@ -107,7 +104,7 @@ class _PageAccueilState extends State<PageAccueil> {
               height: 200,
               color: Colors.white,
 
-              child: const Center(child: Text('Dal akk jamm Hotel Nandite')),
+              child: const Center(child: Text('Dal akk jamm Hotel Nandite', style: TextStyle(color: Colors.black, fontSize: 24, fontWeight: FontWeight.bold),)),
             ),
           ],
         ),
